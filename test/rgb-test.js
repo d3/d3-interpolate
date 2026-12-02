@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import {it} from "vitest";
-import {interpolateRgb} from "d3-interpolate";
+import {interpolateLinearRgb, interpolateRgb} from "d3-interpolate";
 import {hsl, rgb} from "d3-color";
 
 it("interpolateRgb(a, b) converts a and b to RGB colors", () => {
@@ -49,4 +49,22 @@ it("interpolateRgb(a, b) is equivalent to interpolateRgb.gamma(1)(a, b)", () => 
   assert.strictEqual(i1(0.6), i0(0.6));
   assert.strictEqual(i1(0.8), i0(0.8));
   assert.strictEqual(i1(1.0), i0(1.0));
+});
+
+it("interpolateLinearRgb interpolates light intensity before encoding sRGB", () => {
+  const interpolate = interpolateLinearRgb("black", "white");
+  assert.strictEqual(interpolate(0), "rgb(0, 0, 0)");
+  assert.strictEqual(interpolate(0.003), "rgb(10, 10, 10)");
+  assert.strictEqual(interpolate(0.5), "rgb(188, 188, 188)");
+  assert.strictEqual(interpolate(1), "rgb(255, 255, 255)");
+  assert.strictEqual(interpolateLinearRgb("black", "#080808")(0.5), "rgb(4, 4, 4)");
+});
+
+it("interpolateLinearRgb handles out-of-gamut input symmetrically", () => {
+  assert.strictEqual(interpolateLinearRgb(rgb(-255, 0, 0), "red")(0.5), "rgb(0, 0, 0)");
+});
+
+it("interpolateLinearRgb keeps defined channels and interpolates opacity linearly", () => {
+  assert.strictEqual(interpolateLinearRgb("transparent", "red")(0.5), "rgba(255, 0, 0, 0.5)");
+  assert.strictEqual(interpolateLinearRgb("red", "transparent")(0.5), "rgba(255, 0, 0, 0.5)");
 });

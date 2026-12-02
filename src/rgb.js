@@ -3,10 +3,8 @@ import basis from "./basis.js";
 import basisClosed from "./basisClosed.js";
 import nogamma, {gamma} from "./color.js";
 
-export default (function rgbGamma(y) {
-  var color = gamma(y);
-
-  function rgb(start, end) {
+function rgbChannels(color) {
+  return function(start, end) {
     var r = color((start = colorRgb(start)).r, (end = colorRgb(end)).r),
         g = color(start.g, end.g),
         b = color(start.b, end.b),
@@ -18,12 +16,35 @@ export default (function rgbGamma(y) {
       start.opacity = opacity(t);
       return start + "";
     };
-  }
+  };
+}
 
+function rgbGamma(y) {
+  var rgb = rgbChannels(gamma(y));
   rgb.gamma = rgbGamma;
-
   return rgb;
-})(1);
+}
+
+export default rgbGamma(1);
+
+function toLinear(channel) {
+  var magnitude = Math.abs(channel) / 255;
+  return Math.sign(channel) * (magnitude <= 0.04045
+      ? magnitude / 12.92
+      : Math.pow((magnitude + 0.055) / 1.055, 2.4));
+}
+
+function fromLinear(channel) {
+  var magnitude = Math.abs(channel);
+  return 255 * Math.sign(channel) * (magnitude <= 0.0031308
+      ? 12.92 * magnitude
+      : 1.055 * Math.pow(magnitude, 1 / 2.4) - 0.055);
+}
+
+export var rgbLinear = rgbChannels(function(a, b) {
+  var channel = nogamma(toLinear(a), toLinear(b));
+  return function(t) { return fromLinear(channel(t)); };
+});
 
 function rgbSpline(spline) {
   return function(colors) {

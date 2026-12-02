@@ -12,7 +12,7 @@ export {default as interpolateRound} from "./round.js";
 export {default as interpolateString} from "./string.js";
 export {interpolateTransformCss, interpolateTransformSvg} from "./transform/index.js";
 export {default as interpolateZoom} from "./zoom.js";
-export {default as interpolateRgb, rgbBasis as interpolateRgbBasis, rgbBasisClosed as interpolateRgbBasisClosed} from "./rgb.js";
+export {default as interpolateRgb, rgbLinear as interpolateLinearRgb, rgbBasis as interpolateRgbBasis, rgbBasisClosed as interpolateRgbBasisClosed} from "./rgb.js";
 export {default as interpolateHsl, hslLong as interpolateHslLong} from "./hsl.js";
 export {default as interpolateLab} from "./lab.js";
 export {default as interpolateHcl, hclLong as interpolateHclLong} from "./hcl.js";
