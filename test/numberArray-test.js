@@ -1,4 +1,5 @@
 import assert from "node:assert";
+import {Buffer} from "node:buffer";
 import {it} from "vitest";
 import {interpolateNumberArray} from "d3-interpolate";
 
@@ -35,4 +36,12 @@ it("interpolateNumberArray(a, b) gives exact ends", () => {
   const i = interpolateNumberArray(Float64Array.of(2e42), Float64Array.of(355));
   assert.deepStrictEqual(i(0), Float64Array.of(2e42));
   assert.deepStrictEqual(i(1), Float64Array.of(355));
+});
+
+it("interpolateNumberArray(a, b) does not overwrite a Buffer target", () => {
+  const b = Buffer.from([100, 80, 30]);
+  const i = interpolateNumberArray(Buffer.from([0, 40]), b);
+  assert.deepStrictEqual(i(0.5), Buffer.from([50, 60, 30]));
+  assert.deepStrictEqual(b, Buffer.from([100, 80, 30]));
+  assert.deepStrictEqual(i(1), Buffer.from([100, 80, 30]));
 });
