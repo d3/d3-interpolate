@@ -41,4 +41,19 @@ it("interpolateNumber(a, b) extrapolates with the correct sign at infinite t", (
   assert.strictEqual(interpolateNumber(1, 0)(Infinity), -Infinity);
   assert.strictEqual(interpolateNumber(1, 0)(-Infinity), Infinity);
   assert.strictEqual(interpolateNumber(5, 5)(Infinity), 5);
+  assert.strictEqual(interpolateNumber(5, 5)(-Infinity), 5);
+});
+
+it("interpolateNumber(a, b) propagates NaN endpoints at infinite t", () => {
+  assert.strictEqual(interpolateNumber(5, NaN)(Infinity), NaN);
+  assert.strictEqual(interpolateNumber(5, NaN)(-Infinity), NaN);
+  assert.strictEqual(interpolateNumber(NaN, 5)(Infinity), NaN);
+  assert.strictEqual(interpolateNumber(NaN, 5)(-Infinity), NaN);
+});
+
+it("interpolateNumber(a, b) propagates undefined endpoints at infinite t", () => {
+  assert.strictEqual(interpolateNumber(5, undefined)(Infinity), NaN);
+  assert.strictEqual(interpolateNumber(5, undefined)(-Infinity), NaN);
+  assert.strictEqual(interpolateNumber(undefined, 5)(Infinity), NaN);
+  assert.strictEqual(interpolateNumber(undefined, 5)(-Infinity), NaN);
 });
