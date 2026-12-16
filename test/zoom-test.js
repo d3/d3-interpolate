@@ -7,6 +7,20 @@ it("interpolateZoom(a, b) handles nearly-coincident points", () => {
   assert.deepStrictEqual(interpolateZoom([324.68721096803614, 59.43501602433761, 1.8827137399562621], [324.6872108946794, 59.43501601062763, 7.399052110984391])(0.5), [324.68721093135775, 59.43501601748262, 3.7323313186268305]);
 });
 
+it("interpolateZoom handles widely separated centers", () => {
+  const zoom = interpolateZoom([0, 0, 1], [1e8, 0, 1]);
+  assert(Number.isFinite(zoom.duration));
+  assertInDelta(zoom(0.5), [5e7, 0, 1e8]);
+  assertInDelta(zoom(1), [1e8, 0, 1]);
+});
+
+it("interpolateZoom handles large changes in width while panning", () => {
+  const zoom = interpolateZoom([0, 0, 1], [1, 0, 1e9]);
+  assert(Number.isFinite(zoom.duration));
+  assertInDelta(zoom(1)[0], 1);
+  assertInDelta(zoom(1)[2] / 1e9, 1);
+});
+
 it("interpolateZoom returns the expected duration", () => {
   assertInDelta(interpolateZoom([0, 0, 1], [0, 0, 1.1]).duration, 67, 1);
   assertInDelta(interpolateZoom([0, 0, 1], [0, 0, 2]).duration, 490, 1);

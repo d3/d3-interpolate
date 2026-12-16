@@ -1,17 +1,5 @@
 var epsilon2 = 1e-12;
 
-function cosh(x) {
-  return ((x = Math.exp(x)) + 1 / x) / 2;
-}
-
-function sinh(x) {
-  return ((x = Math.exp(x)) - 1 / x) / 2;
-}
-
-function tanh(x) {
-  return ((x = Math.exp(2 * x)) - 1) / (x + 1);
-}
-
 export default (function zoomRho(rho, rho2, rho4) {
 
   // p0 = [ux0, uy0, w0]
@@ -42,17 +30,19 @@ export default (function zoomRho(rho, rho2, rho4) {
       var d1 = Math.sqrt(d2),
           b0 = (w1 * w1 - w0 * w0 + rho4 * d2) / (2 * w0 * rho2 * d1),
           b1 = (w1 * w1 - w0 * w0 - rho4 * d2) / (2 * w1 * rho2 * d1),
-          r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0),
-          r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1);
+          r0 = -Math.asinh(b0),
+          r1 = -Math.asinh(b1),
+          coshr0 = Math.cosh(r0);
       S = (r1 - r0) / rho;
       i = function(t) {
-        var s = t * S,
-            coshr0 = cosh(r0),
-            u = w0 / (rho2 * d1) * (coshr0 * tanh(rho * s + r0) - sinh(r0));
+        // Use the hyperbolic difference identity to avoid subtracting nearly equal terms.
+        var s = rho * t * S,
+            coshr = Math.cosh(s + r0),
+            u = w0 / (rho2 * d1) * (Math.sinh(s) / coshr);
         return [
           ux0 + u * dx,
           uy0 + u * dy,
-          w0 * coshr0 / cosh(rho * s + r0)
+          w0 * coshr0 / coshr
         ];
       }
     }
