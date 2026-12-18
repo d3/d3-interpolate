@@ -21,3 +21,10 @@ it("interpolateDate(a, b) gives exact ends for t=0 and t=1", () => {
   assert.strictEqual(+interpolateDate(a, b)(1), +b);
   assert.strictEqual(+interpolateDate(a, b)(0), +a);
 });
+
+it("interpolateDate(a, a) preserves the exact millisecond throughout", () => {
+  for (const ms of [1643673600003, -1643673600003]) {
+    const i = interpolateDate(new Date(ms), new Date(ms));
+    assert.strictEqual(+i(0.3), ms);
+  }
+});
