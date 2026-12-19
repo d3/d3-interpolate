@@ -7,7 +7,7 @@ export default function(a, b) {
 
 export function genericArray(a, b) {
   var nb = b ? b.length : 0,
-      na = a ? Math.min(nb, a.length) : 0,
+      na = a ? Math.min(nb, a.length || 0) : 0,
       x = new Array(na),
       c = new Array(nb),
       i;
