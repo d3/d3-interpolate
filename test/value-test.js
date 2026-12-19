@@ -32,6 +32,11 @@ it("interpolate(a, b) interpolates arrays if b is an array", () => {
   assert.deepStrictEqual(interpolate(["red"], ["blue"])(0.5), ["rgb(128, 0, 128)"]);
 });
 
+it("interpolate(a, b) uses the target array when the source has no length", () => {
+  const i = interpolate({x: 10, y: 20}, {x: 30, y: [20, 40]});
+  assert.deepStrictEqual(i(0.5), {x: 20, y: [20, 40]});
+});
+
 it("interpolate(a, b) interpolates arrays if b is an array, even if b is coercible to a number", () => {
   assert.deepStrictEqual(interpolate([1], [2])(0.5), [1.5]);
 });
