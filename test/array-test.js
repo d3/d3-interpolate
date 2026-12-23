@@ -25,6 +25,10 @@ it("interpolateArray(a, b) treats undefined as an empty array", () => {
   assert.deepStrictEqual(interpolateArray(undefined, undefined)(0.5), []);
 });
 
+it("interpolateArray(a, b) treats a value that is not an array as an empty array", () => {
+  assert.deepStrictEqual(interpolateArray(20, [20, 40])(0.5), [20, 40]);
+});
+
 it("interpolateArray(a, b) interpolates array-like objects", () => {
   const array = new Float64Array(2);
   const args = (function() { return arguments; })(2, 12);
