@@ -12,7 +12,7 @@ function hsl(hue) {
       start.s = s(t);
       start.l = l(t);
       start.opacity = opacity(t);
-      return start + "";
+      return start.toString();
     };
   }
 }
