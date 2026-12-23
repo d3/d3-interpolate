@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import {it} from "vitest";
-import {interpolateNumber, interpolateRgb, quantize} from "d3-interpolate";
+import {interpolateBasis, interpolateNumber, interpolateRgb, quantize} from "d3-interpolate";
 
 it("quantize(interpolate, n) returns n uniformly-spaced samples from the specified interpolator", () => {
   assert.deepStrictEqual(quantize(interpolateNumber(0, 1), 5), [
@@ -17,4 +17,8 @@ it("quantize(interpolate, n) returns n uniformly-spaced samples from the specifi
     "rgb(141, 64, 77)",
     "rgb(165, 42, 42)"
   ]);
+});
+
+it("quantize(interpolateBasis(values), n) ends with the last value", () => {
+  assert.deepStrictEqual(quantize(interpolateBasis([18, 38, 10, 4, 50, 69, 70, 53, 31, 57]), 3), [18, 58.5625, 57]);
 });
