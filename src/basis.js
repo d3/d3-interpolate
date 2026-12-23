@@ -8,6 +8,7 @@ export function basis(t1, v0, v1, v2, v3) {
 
 export default function(values) {
   var n = values.length - 1;
+  if (n === 0) return () => values[0];
   return function(t) {
     var i = t <= 0 ? (t = 0) : t >= 1 ? (t = 1, n - 1) : Math.floor(t * n),
         v1 = values[i],
