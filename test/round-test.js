@@ -22,6 +22,11 @@ it("interpolateRound(a, b) does not pre-round a and b", () => {
   assert.strictEqual(i(0.6), 3);
 });
 
+it("interpolateRound(a, a) rounds a constant half-integer consistently", () => {
+  assert.strictEqual(interpolateRound(1.5, 1.5)(0.3), 2);
+  assert.strictEqual(interpolateRound(-1.5, -1.5)(0.2), -1);
+});
+
 it("interpolateRound(a, b) gives exact ends for t=0 and t=1", () => {
   const a = 2e+42, b = 335;
   assert.strictEqual(interpolateRound(a, b)(1), b);
