@@ -34,3 +34,13 @@ it("piecewise(values) uses the default interpolator/2", () => {
   assert.strictEqual(i(0.75), "a6");
   assert.strictEqual(i(1), "a10");
 });
+
+it("piecewise(values) returns the only value at every position", () => {
+  const i = piecewise([7]);
+  for (const t of [-1, 0, 0.5, 1, 2]) assert.strictEqual(i(t), 7);
+});
+
+it("piecewise(interpolate, values) needs no segment for a single stop", () => {
+  const i = piecewise(() => assert.fail("no adjacent pair"), ["rebeccapurple"]);
+  assert.strictEqual(i(0.25), "rebeccapurple");
+});
