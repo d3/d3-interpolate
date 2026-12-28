@@ -18,3 +18,8 @@ it("quantize(interpolate, n) returns n uniformly-spaced samples from the specifi
     "rgb(165, 42, 42)"
   ]);
 });
+
+it("quantize(interpolate, 1) returns a single sample at t = 0", () => {
+  assert.deepStrictEqual(quantize(interpolateNumber(0, 1), 1), [0]);
+  assert.deepStrictEqual(quantize(interpolateNumber(0, 1), 0), []);
+});
