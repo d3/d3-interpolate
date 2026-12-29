@@ -9,15 +9,28 @@ export default function(a, b) {
   if (b === null || typeof b !== "object") b = {};
 
   for (k in b) {
-    if (k in a) {
-      i[k] = value(a[k], b[k]);
+    if (k in a && (k !== "__proto__" || Object.prototype.hasOwnProperty.call(a, k))) {
+      set(i, k, value(a[k], b[k]));
     } else {
-      c[k] = b[k];
+      set(c, k, b[k]);
     }
   }
 
   return function(t) {
-    for (k in i) c[k] = i[k](t);
+    for (k in i) set(c, k, i[k](t));
     return c;
   };
+}
+
+function set(object, key, value) {
+  if (key === "__proto__") {
+    Object.defineProperty(object, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  } else {
+    object[key] = value;
+  }
 }

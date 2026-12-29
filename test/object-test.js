@@ -43,6 +43,16 @@ it("interpolateObject(a, b) treats undefined as an empty object", () => {
   assert.deepStrictEqual(interpolateObject(null, NaN)(0.5), {});
 });
 
+it("interpolateObject(a, b) preserves an own __proto__ property", () => {
+  const a = JSON.parse('{"__proto__": 1}');
+  const b = JSON.parse('{"__proto__": 3}');
+  const result = interpolateObject(a, b)(0.5);
+  assert.strictEqual(Object.prototype.hasOwnProperty.call(result, "__proto__"), true);
+  assert.strictEqual(result["__proto__"], 2);
+  assert.strictEqual(Object.getPrototypeOf(result), Object.prototype);
+  assert.deepStrictEqual(interpolateObject({}, b)(0.5), b);
+});
+
 it("interpolateObject(a, b) interpolates objects without prototype", () => {
   assert.deepStrictEqual(interpolateObject(noproto({foo: 0}), noproto({foo: 2}))(0.5), {foo: 1});
 });
