@@ -16,7 +16,7 @@ export default (function rgbGamma(y) {
       start.g = g(t);
       start.b = b(t);
       start.opacity = opacity(t);
-      return start + "";
+      return start.toString();
     };
   }
 
@@ -46,7 +46,7 @@ function rgbSpline(spline) {
       color.r = r(t);
       color.g = g(t);
       color.b = b(t);
-      return color + "";
+      return color.toString();
     };
   };
 }

@@ -8,6 +8,6 @@ export default function(values) {
         v1 = values[i % n],
         v2 = values[(i + 1) % n],
         v3 = values[(i + 2) % n];
-    return basis((t - i / n) * n, v0, v1, v2, v3);
+    return basis(t * n - i, v0, v1, v2, v3);
   };
 }

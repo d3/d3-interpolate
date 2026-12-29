@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import {it} from "vitest";
-import {interpolateRgb} from "d3-interpolate";
+import {interpolateRgb, interpolateRgbBasis} from "d3-interpolate";
 import {hsl, rgb} from "d3-color";
 
 it("interpolateRgb(a, b) converts a and b to RGB colors", () => {
@@ -49,4 +49,9 @@ it("interpolateRgb(a, b) is equivalent to interpolateRgb.gamma(1)(a, b)", () => 
   assert.strictEqual(i1(0.6), i0(0.6));
   assert.strictEqual(i1(0.8), i0(0.8));
   assert.strictEqual(i1(1.0), i0(1.0));
+});
+
+it("interpolateRgbBasis(colors) returns the color if there is only one", () => {
+  assert.strictEqual(interpolateRgbBasis(["red"])(0), "rgb(255, 0, 0)");
+  assert.strictEqual(interpolateRgbBasis(["red"])(0.5), "rgb(255, 0, 0)");
 });

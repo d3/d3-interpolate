@@ -7,6 +7,11 @@ it("interpolateZoom(a, b) handles nearly-coincident points", () => {
   assert.deepStrictEqual(interpolateZoom([324.68721096803614, 59.43501602433761, 1.8827137399562621], [324.6872108946794, 59.43501601062763, 7.399052110984391])(0.5), [324.68721093135775, 59.43501601748262, 3.7323313186268305]);
 });
 
+it("interpolateZoom(a, b) handles a pan much shorter or longer than the view", () => {
+  assertInDelta(interpolateZoom([500, 300, 100], [500.001, 300, 1000])(1), [500.001, 300, 1000], 1e-6);
+  assertInDelta(interpolateZoom([0, 0, 1], [1e5, 0, 1])(1), [1e5, 0, 1], 1e-6);
+});
+
 it("interpolateZoom returns the expected duration", () => {
   assertInDelta(interpolateZoom([0, 0, 1], [0, 0, 1.1]).duration, 67, 1);
   assertInDelta(interpolateZoom([0, 0, 1], [0, 0, 2]).duration, 490, 1);

@@ -11,6 +11,6 @@ export default function lab(start, end) {
     start.a = a(t);
     start.b = b(t);
     start.opacity = opacity(t);
-    return start + "";
+    return start.toString();
   };
 }

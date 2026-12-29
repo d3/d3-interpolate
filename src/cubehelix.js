@@ -15,7 +15,7 @@ function cubehelix(hue) {
         start.s = s(t);
         start.l = l(Math.pow(t, y));
         start.opacity = opacity(t);
-        return start + "";
+        return start.toString();
       };
     }
 
