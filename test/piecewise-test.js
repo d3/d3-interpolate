@@ -34,3 +34,12 @@ it("piecewise(values) uses the default interpolator/2", () => {
   assert.strictEqual(i(0.75), "a6");
   assert.strictEqual(i(1), "a10");
 });
+
+it("piecewise uses a single value at both ends of the interval", () => {
+  const number = piecewise([42]);
+  const custom = piecewise((a, b) => t => [a, b, t], ["only"]);
+  for (const t of [0, 0.5, 1]) {
+    assert.strictEqual(number(t), 42);
+    assert.deepStrictEqual(custom(t), ["only", "only", t]);
+  }
+});
