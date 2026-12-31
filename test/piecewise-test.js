@@ -43,3 +43,11 @@ it("piecewise uses a single value at both ends of the interval", () => {
     assert.deepStrictEqual(custom(t), ["only", "only", t]);
   }
 });
+
+it("a single date stays exact even at fractional positions", () => {
+  const date = new Date(1700000000001);
+  const sample = piecewise([date]);
+  for (const t of [0, 0.005, 0.5, 1]) {
+    assert.strictEqual(+sample(t), +date);
+  }
+});
